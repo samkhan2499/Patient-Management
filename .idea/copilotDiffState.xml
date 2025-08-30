@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/auth-service/Dockerfile">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/auth-service/Dockerfile" />
+              <option name="originalContent" value="FROM maven:3.9.9-eclipse-temurin-21 AS builder&#10;WORKDIR /app&#10;COPY pom.xml .&#10;RUN mvn dependency:go-offline -B&#10;COPY src ./src&#10;RUN mvn clean package&#10;&#10;FROM openjdk:21-jdk AS runner&#10;WORKDIR /app&#10;COPY --from=builder /app/target/auth-service-0.0.1-SNAPSHOT.jar ./app.jar&#10;EXPOSE 4005&#10;#ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]&#10;ENTRYPOINT [&quot;java&quot;, &quot;-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]&#10;" />
+              <option name="updatedContent" value="FROM maven:3.9.9-eclipse-temurin-21 AS builder&#10;WORKDIR /app&#10;COPY pom.xml .&#10;RUN mvn dependency:go-offline -B&#10;COPY src ./src&#10;RUN mvn clean package&#10;&#10;FROM openjdk:21-jdk AS runner&#10;WORKDIR /app&#10;COPY --from=builder /app/target/auth-service-0.0.1-SNAPSHOT.jar ./app.jar&#10;EXPOSE 4005&#10;EXPOSE 5005&#10;ENV JAVA_TOOL_OPTIONS=&quot;-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005&quot;&#10;ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
